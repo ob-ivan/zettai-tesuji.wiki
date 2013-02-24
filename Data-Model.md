@@ -18,7 +18,7 @@
 
 Методы
 ------
-* `[mondai_id, title, is_hiden, content] getMondai(int $mondai_id)`
+* `[mondai_id, title, is_hidden, content] getMondai(int $mondai_id)`
 * `integer getMondaiCount(boolean $includeHidden)`
 * `[# => [mondai_id, title]] getMondaiList(int $offset, int $limit, boolean $includeHidden)` --- сортировка по возрастанию номера.
 * `integer getMondaiNextId()`
