@@ -1,4 +1,6 @@
-Пока что только одна сущность. Класс для доступа к данным пока тоже только один: `Zettai\Model`.
+Пока что только одна сущность: задача (mondai), её рекорду соответствует класс `Zettai\Mondai`.
+
+Класс для доступа к данным: `Zettai\Model`.
 
 Задача (Mondai)
 ===============
@@ -18,9 +20,9 @@
 
 Методы
 ------
-* `[mondai_id, title, is_hidden, content] getMondai(int $mondai_id)`
+* `Mondai getMondai(int $mondai_id)`
 * `integer getMondaiCount(boolean $includeHidden)`
-* `[# => [mondai_id, title, is_hidden]] getMondaiList(int $offset, int $limit, boolean $includeHidden)` --- сортировка по возрастанию номера.
+* `[# => Mondai] getMondaiList(int $offset, int $limit, boolean $includeHidden)` --- сортировка по возрастанию номера.
 * `integer getMondaiNextId()`
 * `void deleteMondai(int $mondai_id)`
-* `void setMondai([mondai_id, title, is_hidden, content] $mondai)`
+* `void setMondai(Mondai $mondai)`
