@@ -9,7 +9,20 @@
 * номер (`mondai_id : int, PK`)
 * заголовок (`title : varchar`)
 * скрытие на сайте (`is_hidden : boolean`)
-* содержимое (`content : text`) --- контейнер для прочих атрибутов.
+* содержимое (`content : text`) --- контейнер для полей условия.
+
+Поля условия
+------------
+* сдача (`kyoku : kyoku`)
+* позиция (`jikaze : kaze`)
+* ход (`junme : integer`)
+* дора (`dora : pai`)
+* очки (`mochiten : string`)
+* рука (`tehai : pai`)
+* набрал (`tsumo : pai`)
+* сброс А (`kiri_a : pai`)
+* сброс В (`kiri_b : pai`)
+* сброс С (`kiri_c : pai`)
 
 Особенности
 -----------
