@@ -20,7 +20,7 @@
 ------
 * `[mondai_id, title, is_hidden, content] getMondai(int $mondai_id)`
 * `integer getMondaiCount(boolean $includeHidden)`
-* `[# => [mondai_id, title]] getMondaiList(int $offset, int $limit, boolean $includeHidden)` --- сортировка по возрастанию номера.
+* `[# => [mondai_id, title, is_hidden]] getMondaiList(int $offset, int $limit, boolean $includeHidden)` --- сортировка по возрастанию номера.
 * `integer getMondaiNextId()`
 * `void deleteMondai(int $mondai_id)`
 * `void setMondai([mondai_id, title, is_hidden, content] $mondai)`
