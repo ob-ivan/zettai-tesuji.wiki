@@ -24,12 +24,19 @@
   * resolution-forward --- Изначально поставленный вопрос будет решён в других задачах. Подходит для задач с большим охватом, которые затем дробятся на подзадачи.
   * resolution-declined --- Задача не будет рассматриваться.
   * resolution-duplicate --- Задача полностью повторяет содержание другой задачи, поэтому рассматривать её отдельно нет смысла.
-
-5) task-web, task-test, task-deployment, task-cron, task-console.
-6) web-site, web-admin, web-api.
-7) topic-exercise, topic-theme, topic-comment, topic-stats.
-8) dept-visual, dept-frontend, dept-backend, dept-module, dept-library, dept-core, dept-dependency, dept-database.
-9) module-markup, module-parameter, module-user, module-csrf, module-entity, ...
-10) library-parser, library-model, library-evitype, ...
-11) core-routing, core-config, core-security, ...
-12) dependency-silex, dependency-twig, ...
+5. task --- Какую сферу кода затрагивает задача. Метки этой группы не надо ставить у задач, которые либо не относятся к коду, либо в той или иной мере затрагивают все их (например, ядро системы).
+  * task-web --- Формирование ответа на обращение по http к веб-серверу.
+  * task-test --- Автоматическое или ручное тестирование кода и функционала.
+  * task-deployment --- Механизм развёртывания/выгрузки проекта.
+  * task-cron --- Скрипты, регулярно выполняющиеся в фоновом режиме.
+  * task-console --- Скрипты для запуска вручную из консоли.
+6. web --- Какой раздел веб-сайта затрагивает задача. Метка не ставится, если задача не затрагивает веб-сайт или относится в равной мере ко всем его разделам.
+  * web-site --- Публичный раздел для посетителей.
+  * web-admin --- Панель управления для избранных.
+  * web-api --- Выдача сериализованных данных для внутренних или внешних нужд.
+7. topic-exercise, topic-theme, topic-comment, topic-stats.
+8. dept-visual, dept-frontend, dept-backend, dept-module, dept-library, dept-core, dept-dependency, dept-database.
+9. module-markup, module-parameter, module-user, module-csrf, module-entity, ...
+10. library-parser, library-model, library-evitype, ...
+11. core-routing, core-config, core-security, ...
+12. dependency-silex, dependency-twig, ...
