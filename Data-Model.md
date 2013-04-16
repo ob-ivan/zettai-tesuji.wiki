@@ -34,7 +34,8 @@
 * `void delete(int $exercise_id)`
 * `Exercise get(int $exercise_id)`
 * `integer getCount(boolean $includeHidden = false)`
-* `[int => Exercise] getList(int $offset, int $limit, boolean $includeHidden = false)` --- сортировка по возрастанию номера.
+* `[int => Exercise] getList(int $offset, int $limit, boolean $includeHidden = false)`
+  * Cортировка по возрастанию номера.
 * `integer getNewId()`
 * `integer getNextId(int $exercise_id, boolean $includeHidden = false)`
 * `integer getPrevId(int $exercise_id, boolean $includeHidden = false)`
