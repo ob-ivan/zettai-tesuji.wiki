@@ -1,15 +1,15 @@
-Доступ к данным осуществляется через один класс: `Zettai\Model`.
+Доступ к данным осуществляется через модель `Ob_Ivan\Model`, в которой регистрируются сущности (`Entity`).
 
 Задача (Exercise)
 ===============
-Класс рекорда: `Zettai\Exercise`.
+Рекорды являются объектами класса `Zettai\Exercise`.
 
 Атрибуты
 --------
 * номер (`exercise_id : int, PK`)
 * заголовок (`title : varchar`)
 * скрытие на сайте (`is_hidden : boolean`)
-* условие (`content : text`) --- контейнер для полей условия.
+* условие (`content : text`) --- json-контейнер для полей условия.
 
 Поля условия
 ------------
@@ -20,12 +20,9 @@
 * очки (`score : string`)
 * рука (`hand : tile`)
 * набрал (`draw : tile`)
-* сброс А (`discard_a : tile`)
-* ответ А (`answer_a : string`)
-* сброс В (`discard_b : tile`)
-* ответ B (`answer_a : string`)
-* сброс С (`discard_c : tile`)
-* ответ C (`answer_a : string`)
+* ответы (`answer : abc -> answer`)
+  * сброс (`discard : tile`)
+  * пояснение (`comment : string`)
 * правильный ответ (`best_answer : abc`)
 
 Особенности
@@ -34,9 +31,12 @@
 
 Методы
 ------
-* `Exercise getExercise(int $exercise_id)`
-* `integer getExerciseCount(boolean $includeHidden)`
-* `[# => Exercise ] getExerciseList(int $offset, int $limit, boolean $includeHidden)` --- сортировка по возрастанию номера.
-* `integer getExerciseNextId()`
-* `void deleteExercise(int $exercise_id)`
-* `void setExercise(Exercise $exercise)`
+* `void delete(int $exercise_id)`
+* `Exercise get(int $exercise_id)`
+* `integer getCount(boolean $includeHidden = false)`
+* `[int => Exercise] getList(int $offset, int $limit, boolean $includeHidden = false)` --- сортировка по возрастанию номера.
+* `integer getNewId()`
+* `integer getNextId(int $exercise_id, boolean $includeHidden = false)`
+* `integer getPrevId(int $exercise_id, boolean $includeHidden = false)`
+* `integer getPage(int $exercise_id, int $per_page, boolean $includeHidden = false)`
+* `void set(Exercise $exercise)`
