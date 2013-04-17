@@ -40,4 +40,5 @@
 * `integer getNextId(int $exercise_id, boolean $includeHidden = false)`
 * `integer getPrevId(int $exercise_id, boolean $includeHidden = false)`
 * `integer getPage(int $exercise_id, int $per_page, boolean $includeHidden = false)`
+* `Exercise modify(...)`
 * `void set(Exercise $exercise)`
