@@ -31,6 +31,7 @@
 
 Методы
 ------
+* `Exercise __construct(array $data)`
 * `void delete(int $exercise_id)`
 * `Exercise get(int $exercise_id)`
 * `integer getCount(boolean $includeHidden = false)`
@@ -40,5 +41,6 @@
 * `integer getNextId(int $exercise_id, boolean $includeHidden = false)`
 * `integer getPrevId(int $exercise_id, boolean $includeHidden = false)`
 * `integer getPage(int $exercise_id, int $per_page, boolean $includeHidden = false)`
-* `Exercise modify(...)`
+* `Exercise modify(array $modification)`
+  * Возвращает рекорд, отличающийся от текущего на указанные значения полей.
 * `void set(Exercise $exercise)`
