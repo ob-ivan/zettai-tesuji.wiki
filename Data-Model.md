@@ -33,9 +33,8 @@
 -----------
 * Номер не является авто-инкрементным полем, его надо каждый раз вводить вручную.
 
-Методы
-------
-* `Exercise __construct(array $data)`
+Методы сущности
+---------------
 * `void delete(int $exercise_id)`
 * `Exercise get(int $exercise_id)`
 * `integer getCount(boolean $includeHidden = false)`
@@ -45,9 +44,13 @@
 * `integer getNextId(int $exercise_id, boolean $includeHidden = false)`
 * `integer getPrevId(int $exercise_id, boolean $includeHidden = false)`
 * `integer getPage(int $exercise_id, int $per_page, boolean $includeHidden = false)`
+* `void set(Exercise $exercise)`
+
+Методы рекорда
+--------------
+* `Exercise __construct(array $data)`
 * `Exercise modify(array $modification)`
   * Возвращает рекорд, отличающийся от текущего на указанные значения полей.
-* `void set(Exercise $exercise)`
 
 Theme
 =====
@@ -55,7 +58,7 @@ Theme
 
 Атрибуты
 --------
-* номер (`theme_id : int, PK`)
+* номер (`theme_id : int, PK`) --- не автоинкремент!
 * заголовок (`title : text`)
 * скрытие на сайте (`is_hidden : boolean`)
 * вступление (`intro : text`)
@@ -63,3 +66,14 @@ Theme
 * конец диапазона задач (`max_exercise_id : int`)
 * доля задач, которую надо решить, чтобы считаться продвинутым игроком (`advanced_percentage : double`)
 * доля задач, которую надо решить, чтобы считаться средним игроком (`intermediate_percentage : double`)
+
+Методы сущности
+---------------
+* `Theme __construct(Ob_Ivan\Model\Service $service, TypeInterface $type)`
+* `void delete(int $theme_id)`
+* `Value get(int $theme_id)`
+* `[int => Value] getList(int $offset, int $limit, boolean $includeHidden = false)`
+* `int getNewId()`
+* `int getNextId(int $theme_id)`
+* `int getPrevId(int $theme_id)`
+* `void set(Value $theme)`
