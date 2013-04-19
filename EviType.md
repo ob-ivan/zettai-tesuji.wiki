@@ -25,6 +25,7 @@ if ($wind === $east) {
     print 'You are the dealer.';
 }
 ```
+
 Использование в шаблоне:
 ```twig
 <ul>
