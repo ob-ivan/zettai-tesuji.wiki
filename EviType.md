@@ -11,14 +11,12 @@ Enum
 ----
 Определение типа:
 ```php
-<?php
 $service = new Ob_Ivan\EviType\TypeService();
 $windEnum = $service->enum(['east', 'south', 'west', 'north']);
 ```
 
 Использование в коде:
 ```php
-<?php
 $east = $windEnum->east;
 $wind = $windEnum->from($windName);
 if ($wind === $east) {
