@@ -61,10 +61,11 @@ $kyokuType = $service->record([
 $kyokuType->export('English', function ($internal) {
     return $internal['wind']->toEnglish() . '-' . $internal['game']->toName();
 });
-$kyokuType->import('English', function ($presentation) {
+$kyokuType->import('English', function ($typeInfo, $presentation) {
     if (preg_match('/^(\w+)-(\d)$/', $presentation, $matches)) {
         return [
-            'wind' => 
+            'wind' => $typeInfo['wind']->fromEnglish($matches[1]),
+            'game' => $typeInfo['game']->fromEnglish($matches[1]),
         ];
     }
 });
