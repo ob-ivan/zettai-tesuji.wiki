@@ -12,8 +12,8 @@ Enum
 Определение типа:
 ```php
 $service = new Ob_Ivan\EviType\TypeService();
-$windEnum = $service->enum(['east', 'south', 'west', 'north']);
-$windEnum->export('Russian', function ($internal) {
+$windType = $service->enum(['east', 'south', 'west', 'north']);
+$windType->export('Russian', function ($internal) {
     switch($internal) {
         case 'east' : return 'восток';
         case 'south': return 'юг';
@@ -21,7 +21,7 @@ $windEnum->export('Russian', function ($internal) {
         case 'north': return 'север';
     }
 });
-$windEnum->import('Eng', function ($presentation) {
+$windType->import('Eng', function ($presentation) {
     switch ($presentation) {
         case 'e': return 'east';
         case 's': return 'south';
@@ -33,8 +33,8 @@ $windEnum->import('Eng', function ($presentation) {
 
 Использование в коде:
 ```php
-$east = $windEnum->east;
-$wind = $windEnum->from($windName);
+$east = $windType->east;
+$wind = $windType->from($windName);
 if ($wind === $east) {
     print 'You are the dealer.';
 }
@@ -43,8 +43,22 @@ if ($wind === $east) {
 Использование в шаблоне:
 ```twig
 <ul>
-    {% for wind in windEnum %}
+    {% for wind in windType %}
         <li>{{ wind.toRussian }}</li>
     {% endfor %}
 </ul>
+```
+
+Record
+------
+Определение типа:
+```php
+$service = new Ob_Ivan\EviType\TypeService();
+$kyokuType = $service->record([
+    'wind' => $windType,
+    'game' => $service->enum([1, 2, 3, 4]),
+]);
+$kyokuType->export('English', function ($internal) {
+    return $internal['wind']->toEnglish() . '-' . $internal['game']->toName();
+});
 ```
