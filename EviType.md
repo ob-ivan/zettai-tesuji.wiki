@@ -13,6 +13,22 @@ Enum
 ```php
 $service = new Ob_Ivan\EviType\TypeService();
 $windEnum = $service->enum(['east', 'south', 'west', 'north']);
+$windEnum->export('Russian', function ($internal) {
+    switch($internal) {
+        case 'east' : return 'восток';
+        case 'south': return 'юг';
+        case 'west' : return 'запад';
+        case 'north': return 'север';
+    }
+});
+$windEnum->import('Eng', function ($presentation) {
+    switch ($presentation) {
+        case 'e': return 'east';
+        case 's': return 'south';
+        case 'w': return 'west';
+        case 'n': return 'north';
+    }
+});
 ```
 
 Использование в коде:
