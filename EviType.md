@@ -59,13 +59,13 @@ $kyokuType = $service->record([
     'game' => $service->enum([1, 2, 3, 4]),
 ]);
 $kyokuType->export('English', function ($internal) {
-    return $internal['wind']->toEnglish() . '-' . $internal['game']->toName();
+    return $internal['wind']->toEnglish() . '-' . $internal['game']->toDefault();
 });
 $kyokuType->import('English', function ($typeInfo, $presentation) {
     if (preg_match('/^(\w+)-(\d)$/', $presentation, $matches)) {
         return [
             'wind' => $typeInfo['wind']->fromEnglish($matches[1]),
-            'game' => $typeInfo['game']->fromEnglish($matches[1]),
+            'game' => $typeInfo['game']->fromDefault($matches[2]),
         ];
     }
 });
