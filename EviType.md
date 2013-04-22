@@ -11,24 +11,44 @@ Enum
 ----
 Определение типа:
 ```php
-$service = new Ob_Ivan\EviType\TypeService();
-$windType = $service->enum(['east', 'south', 'west', 'north']);
-$windType->export('Russian', function ($internal) {
-    switch($internal) {
+<?php
+// Ручная сборка.
+$windType = new EnumType(new EnumOptions(['east', 'south', 'west', 'north']));
+$windType->export['Russian'] = function (EnumInternal $internal) {
+    switch ($internal->getName()) {
         case 'east' : return 'восток';
         case 'south': return 'юг';
         case 'west' : return 'запад';
         case 'north': return 'север';
     }
-});
-$windType->import('Eng', function ($presentation) {
+};
+$windType->import['Russian'] = function ($presentation) {
     switch ($presentation) {
-        case 'e': return 'east';
-        case 's': return 'south';
-        case 'w': return 'west';
-        case 'n': return 'north';
+        case 'восток': return new EnumInternal(0, 'east');
+        case 'юг'    : return new EnumInternal(1, 'south');
+        case 'запад' : return new EnumInternal(2, 'west');
+        case 'север' : return new EnumInternal(3, 'north');
     }
-});
+};
+
+// Сокращённая запись с использованием сервиса-фасада.
+$service = new Ob_Ivan\EviType\TypeService();
+$windType = $service->enum(['east', 'south', 'west', 'north']);
+$windType->view['Russian'] = $windType->dictionary(['восток', 'юг', 'запад', 'север']);
+
+// Если требуется представление со сложным алгоритмом, его можно задать вручную.
+$windType->export['TileName'] = function (EnumInternal $internal) {
+    return ($internal->getPrimitive() + 1) . 'z';
+};
+$windType->import['TileName'] = function ($presentation, EnumOptions $options) {
+    if (preg_match('/^(\d)z$/', $presentation, $matches)) {
+        $number = $matches[1];
+        if ($number >= 1 && $number <= 4) {
+            $primitive = $number - 1;
+            return new EnumInternal($primitive, $options[$primitive]);
+        }
+    }
+};
 ```
 
 Использование в коде:
