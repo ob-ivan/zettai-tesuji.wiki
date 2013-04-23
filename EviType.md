@@ -13,39 +13,40 @@ Enum
 ```php
 <?php
 // Ручная сборка.
-$windType = new EnumType(new EnumOptions(['east', 'south', 'west', 'north']));
-$windType->export['Russian'] = function (EnumInternal $internal) {
-    switch ($internal->getName()) {
+use Ob_Ivan\EviType\Type\Enum;
+$windType = new Enum\Type(new Enum\Options(['east', 'south', 'west', 'north']));
+$windType->export('Russian', function (Enum\Internal $internal, Enum\Options $options) {
+    switch ($options[$internal->getPrimitive()]) {
         case 'east' : return 'восток';
         case 'south': return 'юг';
         case 'west' : return 'запад';
         case 'north': return 'север';
     }
 };
-$windType->import['Russian'] = function ($presentation) {
+$windType->import('Russian', function ($presentation, Enum\Options $options) {
     switch ($presentation) {
-        case 'восток': return new EnumInternal(0, 'east');
-        case 'юг'    : return new EnumInternal(1, 'south');
-        case 'запад' : return new EnumInternal(2, 'west');
-        case 'север' : return new EnumInternal(3, 'north');
+        case 'восток': return new EnumInternal(0);
+        case 'юг'    : return new EnumInternal(1);
+        case 'запад' : return new EnumInternal(2);
+        case 'север' : return new EnumInternal(3);
     }
 };
 
 // Сокращённая запись с использованием сервиса-фасада.
 $service = new Ob_Ivan\EviType\TypeService();
 $windType = $service->enum(['east', 'south', 'west', 'north']);
-$windType->view['Russian'] = $windType->dictionary(['восток', 'юг', 'запад', 'север']);
+$windType->view('Russian', $windType->dictionary(['восток', 'юг', 'запад', 'север']));
 
 // Если требуется представление со сложным алгоритмом, его можно задать вручную.
-$windType->export['TileName'] = function (EnumInternal $internal) {
+$windType->export['TileName'] = function (Enum\Internal $internal) {
     return ($internal->getPrimitive() + 1) . 'z';
 };
-$windType->import['TileName'] = function ($presentation, EnumOptions $options) {
+$windType->import['TileName'] = function ($presentation, Enum\Options $options) {
     if (preg_match('/^(\d)z$/', $presentation, $matches)) {
         $number = $matches[1];
         if ($number >= 1 && $number <= 4) {
             $primitive = $number - 1;
-            return new EnumInternal($primitive, $options[$primitive]);
+            return new Enum\Internal($primitive);
         }
     }
 };
