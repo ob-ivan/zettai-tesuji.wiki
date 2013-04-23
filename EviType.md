@@ -11,7 +11,6 @@ Enum
 ----
 Определение типа:
 ```php
-<?php
 // Ручная сборка.
 use Ob_Ivan\EviType\Type\Enum;
 $windType = new Enum\Type(new Enum\Options(['east', 'south', 'west', 'north']));
@@ -79,15 +78,15 @@ $kyokuType = $service->record([
     'wind' => $windType,
     'game' => $service->enum([1, 2, 3, 4]),
 ]);
-$kyokuType->export('English', function ($internal) {
+$kyokuType->export('English', function (Product\Internal $internal, Product\Options $options) {
     return $internal['wind']->toEnglish() . '-' . $internal['game']->toDefault();
 });
-$kyokuType->import('English', function ($typeInfo, $presentation) {
+$kyokuType->import('English', function ($presentation, Product\Options $options) {
     if (preg_match('/^(\w+)-(\d)$/', $presentation, $matches)) {
-        return [
-            'wind' => $typeInfo['wind']->fromEnglish($matches[1]),
-            'game' => $typeInfo['game']->fromDefault($matches[2]),
-        ];
+        return new Product\Internal([
+            'wind' => $options['wind']->fromEnglish($matches[1]),
+            'game' => $options['game']->fromDefault($matches[2]),
+        ]);
     }
 });
 ```
