@@ -24,10 +24,10 @@ $windType->export('Russian', function (Enum\Internal $internal, Enum\Options $op
 };
 $windType->import('Russian', function ($presentation, Enum\Options $options) {
     switch ($presentation) {
-        case 'восток': return new EnumInternal(0);
-        case 'юг'    : return new EnumInternal(1);
-        case 'запад' : return new EnumInternal(2);
-        case 'север' : return new EnumInternal(3);
+        case 'восток': return new Enum\Internal(0);
+        case 'юг'    : return new Enum\Internal(1);
+        case 'запад' : return new Enum\Internal(2);
+        case 'север' : return new Enum\Internal(3);
     }
 };
 
