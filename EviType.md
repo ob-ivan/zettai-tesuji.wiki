@@ -96,8 +96,28 @@ Union
 Определение типа:
 ```php
 $service = new Ob_Ivan\EviType\TypeService();
-$digitType = $service->union(
-    $service->enum([0, 2, 4, 6, 8]),
-    $service->enum([1, 3, 5, 7, 9])
-);
+$digitType = $service->union([
+    'even' => $service->enum([0, 2, 4, 6, 8]),
+    'odd'  => $service->enum([1, 3, 5, 7, 9]),
+]);
+$digitType->export('english', function (Union\Internal $internal, UnionOptions $options) {
+    switch (intval($internal->getValue()->getDefault()) {
+        case 0: return 'zero';
+        case 1: return 'one';
+        case 2: return 'two';
+        case 3: return 'three';
+        case 4: return 'four';
+        case 5: return 'five';
+        case 6: return 'six';
+        case 7: return 'seven';
+        case 8: return 'eight';
+        case 9: return 'nine';
+    }
+});
+$digitType->export('EVENodd', function (Union\Internal $internal, UnionOptions $options) {
+    if ($internal->getName() === 'even') {
+        return strtoupper($internal->getValue()->toEnglish());
+    }
+    return $internal->getValue()->toEnglish();
+});
 ```
