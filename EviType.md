@@ -90,3 +90,14 @@ $kyokuType->import('English', function ($presentation, Product\Options $options)
     }
 });
 ```
+
+Union
+-----
+Определение типа:
+```php
+$service = new Ob_Ivan\EviType\TypeService();
+$digitType = $service->union(
+    $service->enum([0, 2, 4, 6, 8]),
+    $service->enum([1, 3, 5, 7, 9])
+);
+```
