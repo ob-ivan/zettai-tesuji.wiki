@@ -134,7 +134,7 @@ $digitType->import('english', function ($presentation, Union\Options $options) {
         } else {
             $name = 'odd';
         }
-        return new Union\Internal($name, $options[$name]->from('default', $number);
+        return new Union\Internal($name, $options[$name]->from('default', $number));
     }
 });
 $digitType->export('EVENodd', function (Union\Internal $internal, Union\Options $options) {
