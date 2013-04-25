@@ -100,7 +100,7 @@ $digitType = $service->union([
     'even' => $service->enum([0, 2, 4, 6, 8]),
     'odd'  => $service->enum([1, 3, 5, 7, 9]),
 ]);
-$digitType->export('english', function (Union\Internal $internal, UnionOptions $options) {
+$digitType->export('english', function (Union\Internal $internal, Union\Options $options) {
     switch (intval($internal->getValue()->getDefault()) {
         case 0: return 'zero';
         case 1: return 'one';
@@ -114,7 +114,30 @@ $digitType->export('english', function (Union\Internal $internal, UnionOptions $
         case 9: return 'nine';
     }
 });
-$digitType->export('EVENodd', function (Union\Internal $internal, UnionOptions $options) {
+$digitType->import('english', function ($presentation, Union\Options $options) {
+    $number = null;
+    switch ($presentation) {
+        case 'zero' : $number = 0;
+        case 'one'  : $number = 1;
+        case 'two'  : $number = 2;
+        case 'three': $number = 3;
+        case 'four' : $number = 4;
+        case 'five' : $number = 5;
+        case 'six'  : $number = 6;
+        case 'seven': $number = 7;
+        case 'eight': $number = 8;
+        case 'nine' : $number = 9;
+    }
+    if (! is_null($number)) {
+        if ($number % 2) {
+            $name = 'even';
+        } else {
+            $name = 'odd';
+        }
+        return new Union\Internal($name, $options[$name]->from('default', $number);
+    }
+});
+$digitType->export('EVENodd', function (Union\Internal $internal, Union\Options $options) {
     if ($internal->getName() === 'even') {
         return strtoupper($internal->getValue()->toEnglish());
     }
