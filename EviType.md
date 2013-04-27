@@ -69,8 +69,8 @@ if ($wind === $east) {
 </ul>
 ```
 
-Record
-------
+Product, Record
+---------------
 Определение типа:
 ```php
 $service = new Ob_Ivan\EviType\TypeService();
@@ -88,6 +88,27 @@ $kyokuType->import('English', function ($presentation, Product\Options $options)
             'game' => $options['game']->fromDefault($matches[2]),
         ]);
     }
+});
+```
+
+Sequence
+--------
+```php
+$service = new Ob_Ivan\EviType\TypeService();
+$sentenceType = $service->sequence($service['string']);
+$sentenceType->export('whitespace', function (Sequence\Internal $internal, Sequence\Options $options) {
+    $words = [];
+    foreach ($internal as $word) {
+        $words[] = $word;
+    }
+    return implode(' ', $words);
+});
+$sentenceType->import('whitespace', function ($presentation, Sequence\Options $options) {
+    $values = [];
+    foreach (explode(' ', $presentation) as $word) {
+        $values[] = $options->getType()->fromAny($word);
+    }
+    return new Internal($values);
 });
 ```
 
