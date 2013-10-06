@@ -16,8 +16,9 @@
 * `Theme __construct(Ob_Ivan\Model\Service $service, TypeInterface $type)`
 * `void delete(int $theme_id)`
 * `Value get(int $theme_id)`
+* `int getCount(boolean $includeHidden = false)`
 * `[int => Value] getList(int $offset, int $limit, boolean $includeHidden = false)`
 * `int getNewId()`
-* `int getNextId(int $theme_id)`
-* `int getPrevId(int $theme_id)`
+* `int getNextId(int $theme_id, boolean $includeHidden = false)`
+* `int getPrevId(int $theme_id, boolean $includeHidden = false)`
 * `void set(Value $theme)`
